@@ -4,11 +4,11 @@
    bordeaux, rosa "zine", agrifoglio con le bacche e neve leggera.
 
    ▶ INTERRUTTORE (unico per tutto il sito):
-       'natale-verde'  sfondo verde sfumato, sezioni scure bordeaux   ← attivo
+       'natale-verde'  sfondo verde sfumato, sezioni scure bordeaux
        'natale'        sfondo crema normale, solo addobbi
-       ''              tema spento (a gennaio)
+       ''              tema spento   ← attivo dal 28/12/2026
    ========================================================= */
-var TEMA_SITO='natale-verde';
+var TEMA_SITO='';
 
 (function(){
 if(TEMA_SITO!=='natale'&&TEMA_SITO!=='natale-verde')return;

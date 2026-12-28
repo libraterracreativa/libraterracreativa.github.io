@@ -63,7 +63,7 @@ document.body.appendChild(el(
    '<div class="field"><label for="bkTel">Telefono</label><input id="bkTel" type="tel" autocomplete="tel"></div>'+
    '<div class="field"><label for="bkNote">Note · allergie · domande</label><textarea id="bkNote"></textarea></div>'+
    '<button type="submit" class="btn btn-clay submit" id="bkSend">Invia la richiesta</button>'+
-   '<p class="form-err" id="bkErr"></p><p class="form-msg">Ti rispondiamo via email con la conferma e il link di pagamento.</p>'+
+   '<p class="form-err" id="bkErr"></p><p class="form-msg">Ti rispondiamo via email con la conferma e il link di pagamento.</p><p class="form-msg">Usiamo i tuoi dati solo per risponderti: <a href="/privacy/" style="text-decoration:underline">privacy</a>.</p>'+
   '</form>'+
   '<div class="done" id="bkDone"><div class="tick">✓</div><h4>Richiesta inviata</h4><p class="muted">Grazie! Ti rispondiamo al più presto.</p></div>'+
  '</div></div>'));
@@ -78,7 +78,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bk.classLis
 bkForm.addEventListener('submit',async function(e){
   e.preventDefault();bkErr.style.display='none';
   var v=function(id){return $('#'+id).value.trim();};
-  if(!v('bkNome')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('bkEmail'))){bkErr.textContent='Inserisci nome ed email validi.';bkErr.style.display='block';return;}
+  if(!v('bkNome')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('bkEmail'))){bkErr.textContent='Ci servono il tuo nome e un’email corretta, per poterti rispondere.';bkErr.style.display='block';return;}
   var btn=$('#bkSend');btn.disabled=true;btn.textContent='Invio in corso…';
   try{
     var ctrl=new AbortController(),t=setTimeout(function(){ctrl.abort();},12000);
@@ -87,7 +87,7 @@ bkForm.addEventListener('submit',async function(e){
       message:['EVENTO: '+bkName,'NOME: '+v('bkNome'),'EMAIL: '+v('bkEmail'),'TELEFONO: '+(v('bkTel')||'—'),'PERSONE: '+v('bkPers'),'NOTE: '+(v('bkNote')||'—'),'','Rispondi a questa email per inviare conferma e link di pagamento.'].join('\n')})});
     clearTimeout(t);var out=await res.json();if(!out.success)throw new Error(out.message);
     bkForm.reset();bkForm.style.display='none';$('#bkDone').style.display='block';
-  }catch(ex){bkErr.innerHTML='Invio non riuscito. Scrivici su <a href="https://wa.me/'+CFG.whatsapp+'" target="_blank" rel="noopener" style="text-decoration:underline">WhatsApp</a>.';bkErr.style.display='block';}
+  }catch(ex){bkErr.innerHTML='Qualcosa non ha funzionato, scusaci. Scrivici su <a href="https://wa.me/'+CFG.whatsapp+'" target="_blank" rel="noopener" style="text-decoration:underline">WhatsApp</a>.';bkErr.style.display='block';}
   finally{btn.disabled=false;btn.textContent='Invia la richiesta';}
 });
 /* qualsiasi elemento con data-book="Nome evento" apre il modulo (o il link esterno in data-link) */
@@ -148,4 +148,16 @@ document.addEventListener('pointermove',function(e){
   document.addEventListener('pointerenter',function(){ring.classList.remove('cur-hide');dot.classList.remove('cur-hide');});
   (function loop(){rx+=(x-rx)*0.18;ry+=(y-ry)*0.18;ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop);})();
 })();
+})();
+
+/* ---------- arrivo da un link con # (es. /eventi-privati/#crea): dopo l'apertura va dritto al punto ---------- */
+(function(){
+  var el=location.hash.length>1&&document.getElementById(location.hash.slice(1)),h=document.documentElement;if(!el)return;
+  function vai(){var n=0,t=setInterval(function(){
+    if(h.classList.contains('intro-run')&&n++<80)return;
+    clearInterval(t);
+    if(window.scrollY>40)return; /* il browser ci è già arrivato, o la persona sta già scorrendo */
+    h.style.scrollBehavior='auto';el.scrollIntoView();h.style.scrollBehavior='';
+  },100);}
+  if(document.readyState==='complete')vai();else window.addEventListener('load',vai);
 })();

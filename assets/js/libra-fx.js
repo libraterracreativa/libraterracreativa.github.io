@@ -139,7 +139,7 @@ $$('[data-stamp]').forEach(function(s,k){
   s.setAttribute('aria-label',t.replace(/·/g,' ').trim());
   s.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="'+id+'" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>'+
     '<text><textPath href="#'+id+'" textLength="282" lengthAdjust="spacing">'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textPath></text></svg>'+
-    '<img src="/assets/img/pittogramma.png" alt="">');
+    '<img src="'+(s.dataset.logo||'/assets/img/pittogramma.png')+'"'+(s.dataset.logo?' class="stamp-logo"':'')+' alt="">');
 });
 
 /* ---------- CARD CHE SI INCLINANO (solo mouse) ---------- */

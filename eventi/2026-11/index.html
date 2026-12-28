@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="Libra Terra Creativa">
 <meta property="og:locale" content="it_IT">
 <meta property="og:url" content="https://librapietrasanta.com/eventi/2026-11/">
-<meta property="og:image" content="https://librapietrasanta.com/assets/img/anteprime/eventi.jpg">
+<meta property="og:image" content="https://librapietrasanta.com/assets/img/anteprime/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La copertina della Librazine del mese">
@@ -19,9 +19,8 @@
 <link rel="canonical" href="https://librapietrasanta.com/eventi/2026-11/">
 <meta name="theme-color" content="#F6E4DA">
 <link rel="icon" type="image/png" href="/assets/img/pittogramma.png">
-<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap"></noscript>
-<link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"></noscript>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/gambarino-400.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/caratteri.css">
 <link rel="stylesheet" href="/assets/css/libra.css">
 <link rel="stylesheet" href="/assets/css/libra-fx.css">
 <script src="/assets/js/libra-fx.js"></script>
@@ -53,7 +52,7 @@ body{background:var(--sand);}
 /* qui l'apertura è chiara: la barra è sempre in versione scura su vetro chiaro */
 .nav{color:var(--ink);}
 .nav .nav-in,.nav.solid .nav-in{background:linear-gradient(135deg,rgba(253,245,240,.78),rgba(246,228,218,.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 34px rgba(46,20,36,.1);}
-.nav .brand img{filter:none!important;mix-blend-mode:multiply!important;}
+.nav .marchio{color:var(--olive);}
 .nav .btn-light{border-color:var(--ink);color:var(--ink);}
 .nav .btn-light:hover{background:var(--ink);color:var(--linen);}
 .brand span em{color:var(--clay);}
@@ -247,21 +246,14 @@ body{background:var(--sand);}
 <!-- NAV (comune a tutto il sito) -->
 <header class="nav" id="nav" data-solid-at="80">
   <div class="wrap nav-in glass refract">
-    <a href="/" class="brand" aria-label="Libra, home"><img src="/assets/img/pittogramma.png" alt="" style="filter:none;mix-blend-mode:multiply"><span>Libra</span></a>
+    <a href="/" class="brand" aria-label="Libra terra creativa, home"><span class="marchio"></span></a>
     <nav class="nav-links" aria-label="Menu principale">
-      <a href="./" class="on">Eventi del mese</a>
-      <a href="/eventi-privati/" data-section="privati">Eventi privati</a>
-      <a href="/casa-libra/" data-section="casa">Casa Libra</a>
-      <a href="#contatti">Contatti</a>
-      <a href="#" data-wa class="btn btn-light">WhatsApp</a>
+      <a href="/eventi-privati/">Eventi privati</a><a href="/eventi/">Eventi in programma</a><a href="/casa-libra/">Casa Libra</a><a href="#contatti">Contatti</a><a href="/eventi-privati/#crea" class="btn btn-light">Crea il tuo evento</a>
     </nav>
     <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
-<div class="mmenu glass" id="mmenu">
-  <a href="/">Home di Libra</a><a href="./">Eventi del mese</a><a href="#calendario">· Calendario</a><a href="#fissi">· Appuntamenti fissi</a><a href="#librazine">· Librazine</a>
-  <a href="/eventi-privati/">Eventi privati</a><a href="/casa-libra/">Casa Libra</a><a href="#contatti">Contatti</a>
-</div>
+<div class="mmenu glass" id="mmenu"><a href="/">Home</a><a href="/eventi-privati/">Eventi privati</a><a href="/eventi/">Eventi in programma</a><a href="/casa-libra/">Casa Libra</a><a href="#contatti">Contatti</a><a href="/eventi-privati/#crea">Crea il tuo evento</a></div>
 
 <main id="contenuto">
 <!-- HERO -->
@@ -269,7 +261,7 @@ body{background:var(--sand);}
   <div class="wrap ev-hero-grid">
     <div>
       <a class="prev-band fade-up" id="prevBand" style="--d:.05s" hidden><span class="pb-dot" aria-hidden="true"></span><span id="pbText">—</span><i aria-hidden="true">→</i></a>
-      <a class="prev-band fade-up" style="--d:.05s" href="/eventi/"><span class="pb-dot" aria-hidden="true"></span><span><b>Archivio · novembre 2026</b> · vai agli eventi del mese</span><i aria-hidden="true">→</i></a>
+      <a class="prev-band fade-up" style="--d:.05s" href="/eventi/"><span class="pb-dot" aria-hidden="true"></span><span><b>Archivio · novembre 2026</b> · vai agli eventi in programma</span><i aria-hidden="true">→</i></a>
       <span class="eyebrow fade-up" style="--d:.1s">Librazine n.11 · Novembre 2026 · Pietrasanta</span>
       <h1 class="split">Il mese dei <em>rifugi</em>.</h1>
       <p class="lead fade-up" style="--d:1s">Tane, ascolto profondo e calore: a novembre Libra si raccoglie. Costellazioni, suono e respiro, la mostra di Serena Rossi a Casa Libra e il brunch della domenica.</p>
@@ -386,17 +378,17 @@ body{background:var(--sand);}
   <div class="wrap contact-grid">
     <div class="rv">
       <span class="eyebrow">Vieni a trovarci</span>
-      <h2 class="h2">Libra <em>Terra Creativa</em></h2>
+      <h2 class="h2"><span class="marchio marchio-titolo" role="img" aria-label="Libra terra creativa"></span></h2>
       <p class="muted" style="margin-top:18px">In un mondo che corre senza sosta, uno spazio dove il tempo rallenta il suo passo. Tra le montagne e il mare, in pieno centro a Pietrasanta.</p>
       <ul class="contact-list">
         <li><span>Indirizzo</span>Via Santa Maria 33, Pietrasanta (LU)</li>
-        <li><span>WhatsApp</span><a href="#" data-wa>+39 349 140 8666</a></li>
+        <li><span>WhatsApp</span><a href="https://wa.me/393491408666?text=Ciao%20Libra!%20Vorrei%20qualche%20informazione." target="_blank" rel="noopener" data-wa>+39 349 140 8666</a></li>
         <li><span>Email</span><a href="mailto:librapietrasanta@gmail.com">librapietrasanta@gmail.com</a></li>
         <li><span>Instagram</span><a href="https://www.instagram.com/librapietrasanta" target="_blank" rel="noopener">@librapietrasanta</a></li>
         <li><span>Telegram</span><a href="https://t.me/+ZI55kD1rIlM0MTBk" target="_blank" rel="noopener">Canale degli eventi</a></li>
       </ul>
     </div>
-    <div class="map rv" style="border-radius:22px;overflow:hidden"><iframe src="https://www.google.com/maps?q=Via+Santa+Maria+33,+Pietrasanta+LU&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mappa: Libra Terra Creativa, Pietrasanta"></iframe></div>
+    <div class="map rv" style="border-radius:22px;overflow:hidden" data-mappa="https://www.google.com/maps?q=Via+Santa+Maria+33,+Pietrasanta+LU&output=embed" data-titolo="Mappa: Libra Terra Creativa, Pietrasanta" data-luogo="Via Santa Maria 33, Pietrasanta"></div>
   </div>
 </section>
 
@@ -407,19 +399,19 @@ body{background:var(--sand);}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="/" class="brand"><img src="/assets/img/pittogramma.png" alt=""><span>Libra <em>Terra Creativa</em></span></a>
+        <a href="/" class="brand" aria-label="Libra terra creativa, home"><span class="marchio"></span></a>
         <p style="margin-top:16px;max-width:380px">Un'oasi di equilibrio e creatività a Pietrasanta: movimento, arte, yoga, laboratori, psicologia e nutrimento consapevole.</p>
       </div>
       <div>
-        <h3>I mondi di Libra</h3>
-        <ul><li><a href="./">Eventi del mese</a></li><li><a href="/eventi-privati/">Eventi privati</a></li><li><a href="/casa-libra/">Casa Libra · Guest House</a></li><li><a href="/eventi/archivio/">Archivio eventi</a></li></ul>
+        <h3>Libra</h3>
+        <ul><li><a href="/eventi-privati/">Eventi privati</a></li><li><a href="/eventi/">Eventi in programma</a></li><li><a href="/casa-libra/">Casa Libra</a></li><li><a href="/eventi/archivio/">Archivio</a></li></ul>
       </div>
       <div>
         <h3>Contatti</h3>
         <ul><li>Via Santa Maria 33, Pietrasanta</li><li><a href="tel:+393491408666">+39 349 140 8666</a></li><li><a href="mailto:librapietrasanta@gmail.com">librapietrasanta@gmail.com</a></li><li><a href="https://www.instagram.com/librapietrasanta" target="_blank" rel="noopener">Instagram</a></li></ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>© <span data-year>2026</span> Libra Terra Creativa · Pietrasanta</span><span>Librazine design by Maria Fontana</span></div>
+    <div class="foot-bottom"><span>© <span data-year>2026</span> Libra Terra Creativa · Ventinove Srl · P.IVA 01965270471</span><span class="legale"><a href="/privacy/">Privacy e cookie</a><button type="button" data-cookie>Preferenze cookie</button></span><span>Librazine design by Maria Fontana</span></div>
   </div>
 </footer>
 
@@ -584,5 +576,6 @@ window.addEventListener('resize',draw);draw();
 window.libraReveal(document);
 })();
 </script>
+<script src="/assets/js/cookie.js" defer></script>
 </body>
 </html>

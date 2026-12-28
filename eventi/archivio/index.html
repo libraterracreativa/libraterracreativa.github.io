@@ -18,55 +18,55 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://librapietrasanta.com/eventi/archivio/">
 <link rel="icon" type="image/png" href="/assets/img/pittogramma.png">
-<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap"></noscript>
-<link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"></noscript>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/gambarino-400.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/caratteri.css">
 <link rel="stylesheet" href="/assets/css/libra.css">
 <link rel="stylesheet" href="/assets/css/libra-fx.css">
 <script src="/assets/js/libra-fx.js"></script>
 <script src="/assets/js/tema-natale.js"></script>
+<script src="/assets/js/cookie.js" defer></script>
 <style>
-:root{--sand:#F3EEE6;--linen:#FCFAF6;--clay:#9D5839;--olive:#3A2A33;--ink:#241C1F;--muted:#6E6266;--line:rgba(36,28,31,.13);}
+:root{--sand:#EAE4CE;--linen:#F9F7E9;--stone:#DDD6BC;--clay:#8C4D2E;--clay-dark:#6E3A20;--ochre:#EDB68B;--ocra:#BB823A;--olive:#4C541F;--ink:#282C13;--muted:#48462E;--line:rgba(40,44,19,.16);--pesca:#EDB68B;}
 .nav{color:var(--ink);}
-.nav .nav-in{background:linear-gradient(135deg,rgba(252,250,246,.82),rgba(243,238,230,.6));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 34px rgba(36,28,31,.08);}
-.nav .brand img{filter:none!important;mix-blend-mode:multiply!important;}
+.nav .nav-in{background:linear-gradient(135deg,rgba(249,247,233,.82),rgba(234,228,206,.6));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 34px rgba(40,44,19,.08);}
+.nav .marchio{color:var(--olive);}
 .nav .btn-light{border-color:var(--ink);color:var(--ink);}
-.arch{padding:150px 0 110px;}
+.arch{padding-top:150px;padding-bottom:110px;}
 .arch h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8vw,6rem);line-height:.92;letter-spacing:-.02em;margin:18px 0 18px;}
 .arch h1 em{font-style:normal;color:var(--clay);}
 .year{margin-top:60px;}
 .year h2{font-family:var(--serif);font-weight:400;font-size:2.4rem;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;}
 .months{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;}
-.month{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;border-radius:20px;background:rgba(252,250,246,.75);border:1px solid var(--line);transition:all .3s var(--ease);}
+.month{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px;border-radius:20px;background:rgba(249,247,233,.75);border:1px solid var(--line);transition:all .3s var(--ease);}
 .month:hover{background:#fff;transform:translateY(-2px);border-color:var(--clay);}
 .month b{font-family:var(--serif);font-weight:400;font-size:1.5rem;text-transform:capitalize;}
 .month span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--clay);}
 .month.now{background:var(--olive);color:var(--linen);border-color:var(--olive);}
-.month.now span{color:#EBAE93;}
+.month.now span{color:#EDB68B;}
 </style>
 </head>
 <body>
 <header class="nav" id="nav">
   <div class="wrap nav-in glass refract">
-    <a href="/" class="brand" aria-label="Libra, home"><img src="/assets/img/pittogramma.png" alt=""><span>Libra</span></a>
+    <a href="/" class="brand" aria-label="Libra terra creativa, home"><span class="marchio"></span></a>
     <nav class="nav-links" aria-label="Menu principale">
-      <a href="/eventi/" class="on">Eventi del mese</a><a href="/eventi-privati/">Eventi privati</a><a href="/casa-libra/">Casa Libra</a><a href="#" data-wa class="btn btn-light">WhatsApp</a>
+      <a href="/eventi-privati/">Eventi privati</a><a href="/eventi/">Eventi in programma</a><a href="/casa-libra/">Casa Libra</a><a href="/#contatti">Contatti</a><a href="/eventi-privati/#crea" class="btn btn-light">Crea il tuo evento</a>
     </nav>
     <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
-<div class="mmenu glass" id="mmenu"><a href="/">Home di Libra</a><a href="/eventi/">Eventi del mese</a><a href="/eventi-privati/">Eventi privati</a><a href="/casa-libra/">Casa Libra</a></div>
+<div class="mmenu glass" id="mmenu"><a href="/">Home</a><a href="/eventi-privati/">Eventi privati</a><a href="/eventi/">Eventi in programma</a><a href="/casa-libra/">Casa Libra</a><a href="/#contatti">Contatti</a><a href="/eventi-privati/#crea">Crea il tuo evento</a></div>
 
 <main class="arch wrap">
   <span class="eyebrow">Archivio</span>
   <h1>I mesi di <em>Libra</em></h1>
-  <p class="muted" style="max-width:560px">Ogni mese una Librazine, un calendario, tante persone. Qui trovi tutte le pagine degli eventi passati.</p>
+  <p class="muted" style="max-width:560px">Ogni mese una Librazine, un calendario, tante persone. Qui restano tutte le pagine degli eventi passati.</p>
 
   <!-- Ogni mese: aggiungere in cima il mese appena concluso -->
   <section class="year">
     <h2>2026</h2>
     <div class="months">
-      <a class="month now" href="/eventi/"><b>dicembre</b><span>in corso →</span></a>
+      <a class="month" href="/eventi/2026-12/"><b>dicembre</b><span>apri →</span></a>
       <a class="month" href="/eventi/2026-11/"><b>novembre</b><span>apri →</span></a>
       <a class="month" href="https://libraterracreativa.github.io/OTTOBRE-26/"><b>ottobre</b><span>apri →</span></a>
       <a class="month" href="https://libraterracreativa.github.io/Settembre26/"><b>settembre</b><span>apri →</span></a>
@@ -103,11 +103,11 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div><a href="/" class="brand"><img src="/assets/img/pittogramma.png" alt=""><span>Libra <em>Terra Creativa</em></span></a><p style="margin-top:16px;max-width:380px">Un'oasi di equilibrio e creatività a Pietrasanta.</p></div>
-      <div><h3>I mondi di Libra</h3><ul><li><a href="/eventi/">Eventi del mese</a></li><li><a href="/eventi-privati/">Eventi privati</a></li><li><a href="/casa-libra/">Casa Libra · Guest House</a></li></ul></div>
+      <div><a href="/" class="brand" aria-label="Libra terra creativa, home"><span class="marchio"></span></a><p style="margin-top:16px;max-width:380px">Eventi privati e retreat in natura, a Pietrasanta.</p></div>
+      <div><h3>Libra</h3><ul><li><a href="/eventi-privati/">Eventi privati</a></li><li><a href="/eventi/">Eventi in programma</a></li><li><a href="/casa-libra/">Casa Libra</a></li><li><a href="/eventi/archivio/">Archivio</a></li></ul></div>
       <div><h3>Contatti</h3><ul><li>Via Santa Maria 33, Pietrasanta</li><li><a href="tel:+393491408666">+39 349 140 8666</a></li><li><a href="mailto:librapietrasanta@gmail.com">librapietrasanta@gmail.com</a></li></ul></div>
     </div>
-    <div class="foot-bottom"><span>© <span data-year>2026</span> Libra Terra Creativa · Pietrasanta</span></div>
+    <div class="foot-bottom"><span>© <span data-year>2026</span> Libra Terra Creativa · Ventinove Srl · P.IVA 01965270471</span><span class="legale"><a href="/privacy/">Privacy e cookie</a><button type="button" data-cookie>Preferenze cookie</button></span></div>
   </div>
 </footer>
 <script src="/assets/js/libra.js"></script>
