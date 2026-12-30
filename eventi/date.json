@@ -13,5 +13,9 @@
       "euro": 290
     }
   },
-  "date": []
+  "date": [
+    {"formato":"altro","titolo":"Comunicazione Nonviolenta","data":"2027-01-09","fine":"2027-01-10","ora":"9:30–18:00, domenica fino alle 17:00","testo":"Dare parole vive a ciò che conta: un fine settimana con Giacomo Poleschi, per parlare e ascoltare in modo più vicino a noi. Siamo al massimo in 25.","prezzo":"130 € a persona","euro":130,"stato":"aperto"},
+    {"formato":"altro","titolo":"Costellazioni Familiari","data":"2027-01-11","ora":"20:30–22:30","testo":"Il passo verso il successo: una serata di gruppo con La Via delle Radici, per guardare che cosa ci trattiene e cominciare l’anno con un passo avanti.","prezzo":"35 € a persona","euro":35,"stato":"aperto"},
+    {"formato":"altro","titolo":"Comunicazione Nonviolenta","data":"2027-01-30","fine":"2027-01-31","ora":"9:30–18:00, domenica fino alle 17:00","testo":"Vivere pienamente la rabbia, liberarsi dal senso di colpa: il secondo incontro con Giacomo Poleschi. Siamo al massimo in 25.","prezzo":"130 € a persona","euro":130,"stato":"aperto"}
+  ]
 }

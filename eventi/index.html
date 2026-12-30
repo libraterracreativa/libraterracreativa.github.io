@@ -117,6 +117,7 @@
 .at p{font-size:16px;line-height:1.5;color:var(--muted);}
 .at .wk-price{color:var(--ink);font-size:1.35rem;margin:16px 0 18px;}
 .at .btn{margin-top:auto;justify-content:center;min-height:50px;}
+.at p:has(+ .btn){margin-bottom:18px;} /* senza prezzo il bottone non resta attaccato al testo */
 /* la mostra: sparisce da sola dopo il 13 maggio 2027 */
 .mostra{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,40px);align-items:center;margin-top:clamp(56px,7vw,96px);padding:22px clamp(20px,3vw,38px) 22px 22px;background:var(--linen);border:1px solid var(--line);border-radius:22px;}
 .mostra[hidden]{display:none;}
@@ -272,12 +273,14 @@
     <div class="wk-head rv">
       <div><span class="eyebrow">Libra ogni settimana</span>
       <h2 class="h2">Appuntamenti <em>fissi</em></h2></div>
-      <p class="muted">Tornano ogni settimana. Se vuoi provare, scrivici: ti aspettiamo.</p>
+      <p class="muted">Tornano ogni settimana<span data-fino="2027-01-08">, da venerdì 8 gennaio</span>. Se vuoi provare, scrivici: ti aspettiamo.</p>
     </div>
     <div class="wk-grid rv">
       <div class="wk"><div class="wk-days">Lunedì, 9:30–10:30</div><h3>Yoga Posturale</h3><p class="wk-who">con Mathieu</p><p class="wk-price">20 €</p></div>
-      <div class="wk"><div class="wk-days">Martedì, 18:15–19:15</div><h3>Yoga Terapia</h3><p class="wk-who">con Silvia Callarelli</p><p class="wk-price">20 €</p></div>
+      <div class="wk"><div class="wk-days">Martedì, 10:00–11:30</div><h3>Ceramica</h3><p class="wk-who">con Linda Bianchi Cervini<span data-fino="2027-02-02">, da febbraio</span></p><p class="wk-price">25 €</p></div>
+      <div class="wk"><div class="wk-days">Martedì, 18:15–19:15</div><h3>Yoga Terapia</h3><p class="wk-who">respiro e meditazione in movimento</p><p class="wk-price">20 €</p></div>
       <div class="wk"><div class="wk-days">Martedì, 19:30–20:30</div><h3>QHR Lab, Qigong</h3><p class="wk-who">con Matteo Martorana</p><p class="wk-price">20 €</p></div>
+      <div class="wk"><div class="wk-days">Giovedì, 15:00–16:30</div><h3>Ceramica</h3><p class="wk-who">con Linda Bianchi Cervini<span data-fino="2027-02-04">, da febbraio</span></p><p class="wk-price">25 €</p></div>
       <div class="wk"><div class="wk-days">Venerdì, 9:30–10:30</div><h3>Yoga Posturale</h3><p class="wk-who">con Mathieu</p><p class="wk-price">20 €</p></div>
       <div class="wk"><div class="wk-days">Venerdì, 10:45–11:45</div><h3>QHR Lab, Qigong</h3><p class="wk-who">con Matteo Martorana</p><p class="wk-price">20 €</p></div>
       <div class="wk"><div class="wk-days">Da lunedì a sabato, su appuntamento</div><h3>Allenamento funzionale</h3><p class="wk-who">con Simone Gatti</p><p class="wk-price">da 35 €</p></div>
@@ -319,7 +322,7 @@
 /* Date e prezzi arrivano da /eventi/date.json: per cambiare una data non serve toccare questa pagina */
 (function(){
 var o=new Date(),oggi=o.getFullYear()+'-'+('0'+(o.getMonth()+1)).slice(-2)+'-'+('0'+o.getDate()).slice(-2);
-var m=document.getElementById('mostra');if(oggi>m.dataset.fino)m.hidden=true;
+document.querySelectorAll('[data-fino]').forEach(function(m){if(oggi>m.dataset.fino)m.hidden=true;});
 function g(k){var a=k.split('-');return new Date(+a[0],a[1]-1,+a[2]).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});}
 function quando(x){return x.fine?(x.fine.slice(0,7)===x.data.slice(0,7)?g(x.data).replace(/ [^ ]+$/,''):g(x.data))+' e '+g(x.fine):g(x.data);}
 function su(t){return t.charAt(0).toUpperCase()+t.slice(1);}

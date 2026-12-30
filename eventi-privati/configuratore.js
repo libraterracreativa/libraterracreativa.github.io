@@ -62,7 +62,7 @@ function riepilogo(c){
   if(c)r.push('','Preventivo dal sito: '+eur(c.t)+' (circa '+eur(Math.ceil(c.t/s.n))+' a persona)');
   return r;
 }
-function wa(c){return 'https://wa.me/'+L.whatsapp+'?text='+encodeURIComponent(['Ciao Silvia, vorrei organizzare un evento a Libra.',''].concat(riepilogo(c),c?[]:['','Mi mandate un preventivo?']).join('\n'));}
+function wa(c){return 'https://wa.me/'+L.whatsapp+'?text='+encodeURIComponent(['Ciao Libra, vorrei organizzare un evento a Libra.',''].concat(riepilogo(c),c?[]:['','Mi mandate un preventivo?']).join('\n'));}
 
 /* disegno */
 function op(z,i,k,nome,on,off,sotto){return '<button type="button" class="cr-op" data-z="'+z+'" data-i="'+i+'" data-k="'+k+'" aria-pressed="'+on+'"'+(off?' disabled':'')+'><b>'+nome+'</b>'+(sotto?'<span>'+sotto+'</span>':'')+'</button>';}

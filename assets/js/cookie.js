@@ -23,6 +23,8 @@ document.head.insertAdjacentHTML('beforeend','<style>'+
 '.mappa-ferma button{background:var(--ink);color:var(--linen);}'+
 '.map.senza-filtro{filter:none;}'+
 '.ck{position:fixed;right:20px;bottom:20px;z-index:450;width:min(400px,calc(100vw - 32px));padding:22px 22px 20px;border-radius:22px;background:var(--linen,#F9F7E9);color:var(--ink,#282C13);border:1px solid var(--line);box-shadow:0 18px 50px rgba(20,18,15,.24);font-family:var(--sans);}'+
+'.ck.ck-alto{top:96px;bottom:auto;}'+
+'body:has(#mmenu.open) .ck{display:none;}'+
 '.ck h2{font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.1;margin:0 40px 8px 0;}'+
 '.ck p{font-size:14px;line-height:1.55;}.ck p a{text-decoration:underline;text-underline-offset:3px;}'+
 '.ck-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:inherit;}'+
@@ -52,7 +54,8 @@ function chiudi(){if(box){box.remove();box=null;}}
 function scegli(si){scrivi(si);mappe(si);chiudi();}
 function avviso(fuoco){
   if(box)return;
-  box=document.createElement('section');box.className='ck';box.setAttribute('role','region');box.setAttribute('aria-label','Avviso sui cookie');
+  box=document.createElement('section');/* nella home, finché si vede l'apertura, sta in alto: la frase e il pulsante restano liberi */
+  box.className='ck'+(document.querySelector('.h-hero')&&scrollY<innerHeight/2?' ck-alto':'');box.setAttribute('role','region');box.setAttribute('aria-label','Avviso sui cookie');
   box.innerHTML='<button type="button" class="ck-x" aria-label="Chiudi e continua senza accettare">×</button><h2>Pochi cookie, scelti da te</h2>'+
     '<p>Questo sito usa solo strumenti tecnici. La mappa di Google, se la accetti, può usare cookie di Google. Con «Rifiuta» o con la X continui senza. <a href="/privacy/">Privacy e cookie</a></p>'+
     '<div class="ck-r"><button type="button" class="ck-b" data-si="0">Rifiuta</button><button type="button" class="ck-b" data-si="1">Accetta</button></div>';

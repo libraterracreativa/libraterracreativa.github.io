@@ -66,8 +66,8 @@ var NATALE=['2026-12-25'];
 var FISSI=[
  {titolo:'Yoga Posturale',chi:'con Mathieu',giorni:'Lunedì e Venerdì · 9:30–10:30',regole:[[1,'09:30','10:30'],[5,'09:30','10:30']],salta:NATALE,
   testo:"Movimento, mobilità, allungamento, stabilità e respiro per riconoscere le tensioni accumulate e migliorare la qualità del movimento. Accessibile a tutti, anche senza esperienza.",price:'20€',priceLabel:'a lezione',book:'Yoga Posturale con Mathieu (Lunedì o Venerdì 9:30 – specifica la data)'},
- {titolo:'Yoga Terapia',chi:'con Silvia Callarelli',giorni:'Martedì · 18:15–19:15',regole:[[2,'18:15','19:15']],
-  testo:"Respiro, grounding, meditazione in movimento e regolazione del sistema nervoso per integrare corpo e mente. Lezioni private, di coppia o di gruppo.",price:'20€',priceLabel:'a lezione',book:'Yoga Terapia con Silvia Callarelli (Martedì 18:15)'},
+ {titolo:'Yoga Terapia',chi:'respiro e meditazione in movimento',giorni:'Martedì · 18:15–19:15',regole:[[2,'18:15','19:15']],
+  testo:"Respiro, grounding, meditazione in movimento e regolazione del sistema nervoso per integrare corpo e mente. Lezioni private, di coppia o di gruppo.",price:'20€',priceLabel:'a lezione',book:'Yoga Terapia (Martedì 18:15)'},
  {titolo:'QHR Lab',chi:'Qigong Human Resonance · Matteo Martorana',giorni:'Martedì 19:30 · Venerdì 10:45',regole:[[2,'19:30','20:30'],[5,'10:45','11:45']],salta:NATALE,
   testo:"Qigong e resonance frequency breathing, aperto a tutti i livelli: postura, respiro e intenzione, con sensori HRV per osservare la risposta del corpo alla pratica.",price:'20€',priceLabel:'a lezione',book:'QHR Lab con Matteo Martorana (Martedì 19:30 o Venerdì 10:45 – specifica la data)'},
  {titolo:'Allenamento funzionale',chi:'personalizzato · con Simone Gatti',giorni:'Lunedì–Sabato · su appuntamento',regole:[],
