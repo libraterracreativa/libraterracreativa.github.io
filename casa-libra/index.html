@@ -21,7 +21,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/casa-libra-simbolo-piccolo-mattone.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/logo/icona-180.png">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/gambarino-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Newsreader.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/caratteri.css">
 <script>
   /* Stessa chiave Web3Forms del sito eventi: le richieste arrivano a librapietrasanta@gmail.com */
@@ -45,8 +45,8 @@
   --ink:#282C13;
   --muted:#48462E;
   --line:rgba(40,44,19,.16);
-  --serif:'Gambarino',Georgia,serif;
-  --sans:'Satoshi',system-ui,sans-serif;
+  --serif:'Libra Titoli',Georgia,serif;
+  --sans:'Libra Testo',system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.3,1);
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -586,6 +586,16 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
 @media(max-width:900px){.arte-grid{grid-template-columns:1fr;}.arte-works{height:420px;}.arte-cap{text-align:left;}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "@id": "https://librapietrasanta.com/casa-libra/#casa", "name": "Casa Libra", "description": "Guest house a Valdicastello Carducci, Pietrasanta: tre camere, colazione inclusa.", "url": "https://librapietrasanta.com/casa-libra/", "image": "https://librapietrasanta.com/assets/img/anteprime/casa-libra.jpg", "logo": "https://librapietrasanta.com/casa-libra/assets/logo/icona-180.png", "telephone": "+39 349 140 8666", "email": "librapietrasanta@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Pietrasanta", "addressRegion": "LU", "postalCode": "55045", "addressCountry": "IT"}, "numberOfRooms": 3, "checkinTime": "12:00", "checkoutTime": "11:00", "petsAllowed": true, "identifier": {"@type": "PropertyValue", "name": "CIN", "value": "IT046024C2WUM38M4M"}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Colazione inclusa", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Parcheggio gratuito", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}], "parentOrganization": {"@type": "Organization", "name": "Libra Terra Creativa", "url": "https://librapietrasanta.com/"}}</script>
+<style>
+/* Titoli di Casa Libra come su Instagram, maiuscole sottili e ultima parola a penna */
+:root{--casa:'Newsreader',Georgia,serif;--serif:var(--casa);}
+.h2,.arte h2,.room h3,.corr-end h3{font-family:var(--casa);font-weight:320;text-transform:uppercase;letter-spacing:-.012em;line-height:1.02;}
+.h2{font-size:clamp(1.9rem,3.9vw,3.1rem);}
+html .h2,html .room h3{line-height:1.14;letter-spacing:-.012em;}
+html .h2 em,html .room h3 em{font-family:'Casa Corsivo',cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:1.75em;line-height:0;color:var(--clay);}
+html .h2 em::after,html .room h3 em::after{display:none!important;} html .h2 em svg,html .room h3 em svg{display:none!important;}
+html .lead{font-family:var(--casa);font-size:clamp(1.3rem,2.2vw,1.6rem);line-height:1.42;}
+</style>
 </head>
 <body>
 <!-- Filtro per l'effetto vetro liquido (rifrazione) -->
@@ -682,7 +692,7 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
     <!-- SUITE RELAX -->
     <article class="room rv" id="room-relax" data-room="relax">
       <div class="room-media">
-        <div class="room-main"><span class="price-tag glass refract">da <b data-da="relax">180 €</b> / notte</span><img src="assets/img/relax-2.jpg" srcset="assets/img/relax-2-m.jpg 760w, assets/img/relax-2.jpg 933w" sizes="(max-width: 900px) 92vw, 40vw" alt="Suite Relax: letto King Size e pareti con patina chiara" loading="lazy"><span class="count glass refract">1 / 8</span></div>
+        <div class="room-main"><span class="price-tag glass refract">da <b data-da="relax">130 €</b> / notte</span><img src="assets/img/relax-2.jpg" srcset="assets/img/relax-2-m.jpg 760w, assets/img/relax-2.jpg 933w" sizes="(max-width: 900px) 92vw, 40vw" alt="Suite Relax: letto King Size e pareti con patina chiara" loading="lazy"><span class="count glass refract">1 / 8</span></div>
         <div class="room-thumbs" data-photos="relax-2,relax-1,relax-3,relax-4,relax-5,relax-6,relax-bagno,relax-bagno-2"></div>
       </div>
       <div class="room-body">
@@ -696,7 +706,7 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
           <li><span>Esterno</span><span>Patio riservato · vista colline</span></li>
           <li><span>Comfort</span><span>Aria condizionata · Wi‑Fi fibra · scrivania</span></li>
         </ul>
-        <p class="room-price">da <b data-da="relax">180 €</b> <small>a notte · colazione inclusa</small></p>
+        <p class="room-price">da <b data-da="relax">130 €</b> <small>a notte · colazione inclusa</small></p>
         <div class="room-actions">
           <button class="btn btn-solid js-check" data-room="relax">Verifica le date <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <a class="airbnb" href="https://www.airbnb.it/h/casalibra-relax" target="_blank" rel="noopener">Vedi su Airbnb</a>
@@ -707,7 +717,7 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
     <!-- SUITE FORESTA -->
     <article class="room flip rv" id="room-foresta" data-room="foresta">
       <div class="room-media">
-        <div class="room-main"><span class="price-tag glass refract">da <b data-da="foresta">159 €</b> / notte</span><img src="assets/img/foresta-1.jpg" srcset="assets/img/foresta-1-m.jpg 760w, assets/img/foresta-1.jpg 1400w" sizes="(max-width: 900px) 92vw, 40vw" alt="Suite Foresta: letto King Size e pareti materiche dai toni della terra" loading="lazy"><span class="count glass refract">1 / 8</span></div>
+        <div class="room-main"><span class="price-tag glass refract">da <b data-da="foresta">130 €</b> / notte</span><img src="assets/img/foresta-1.jpg" srcset="assets/img/foresta-1-m.jpg 760w, assets/img/foresta-1.jpg 1400w" sizes="(max-width: 900px) 92vw, 40vw" alt="Suite Foresta: letto King Size e pareti materiche dai toni della terra" loading="lazy"><span class="count glass refract">1 / 8</span></div>
         <div class="room-thumbs" data-photos="foresta-1,foresta-2,foresta-3,foresta-4,foresta-5,foresta-6,foresta-bagno,foresta-parete"></div>
       </div>
       <div class="room-body">
@@ -721,7 +731,7 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
           <li><span>Esterno</span><span>Patio in comune con posti a sedere</span></li>
           <li><span>Comfort</span><span>Aria condizionata · riscaldamento · Wi‑Fi fibra</span></li>
         </ul>
-        <p class="room-price">da <b data-da="foresta">159 €</b> <small>a notte · colazione inclusa</small></p>
+        <p class="room-price">da <b data-da="foresta">130 €</b> <small>a notte · colazione inclusa</small></p>
         <div class="room-actions">
           <button class="btn btn-solid js-check" data-room="foresta">Verifica le date <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <a class="airbnb" href="https://www.airbnb.it/h/casalibra-foresta" target="_blank" rel="noopener">Vedi su Airbnb</a>
@@ -732,7 +742,7 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
     <!-- CAMERA MARINE -->
     <article class="room rv" id="room-marine" data-room="marine">
       <div class="room-media">
-        <div class="room-main"><span class="price-tag glass refract">da <b data-da="marine">130 €</b> / notte</span><img src="assets/img/marine-1.jpg" srcset="assets/img/marine-1-m.jpg 760w, assets/img/marine-1.jpg 1400w" sizes="(max-width: 900px) 92vw, 40vw" alt="Camera Marine: letto matrimoniale sotto le travi in legno" loading="lazy"><span class="count glass refract">1 / 7</span></div>
+        <div class="room-main"><span class="price-tag glass refract">da <b data-da="marine">120 €</b> / notte</span><img src="assets/img/marine-1.jpg" srcset="assets/img/marine-1-m.jpg 760w, assets/img/marine-1.jpg 1400w" sizes="(max-width: 900px) 92vw, 40vw" alt="Camera Marine: letto matrimoniale sotto le travi in legno" loading="lazy"><span class="count glass refract">1 / 7</span></div>
         <div class="room-thumbs" data-photos="marine-1,marine-2,marine-3,marine-4,marine-5,marine-bagno,marine-bagno-2"></div>
       </div>
       <div class="room-body">
@@ -746,7 +756,7 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
           <li><span>Esterno</span><span>Patio in comune con posti a sedere</span></li>
           <li><span>Comfort</span><span>Aria condizionata · Wi‑Fi fibra</span></li>
         </ul>
-        <p class="room-price">da <b data-da="marine">130 €</b> <small>a notte · colazione inclusa</small></p>
+        <p class="room-price">da <b data-da="marine">120 €</b> <small>a notte · colazione inclusa</small></p>
         <div class="room-actions">
           <button class="btn btn-solid js-check" data-room="marine">Verifica le date <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <a class="airbnb" href="https://www.airbnb.it/h/casalibra-marine" target="_blank" rel="noopener">Vedi su Airbnb</a>
@@ -795,9 +805,9 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
     </div>
 
     <div class="room-tabs glass" role="tablist" aria-label="Scegli la camera">
-      <button role="tab" data-room="relax" class="on">Suite Relax<small>da <span data-da="relax">180 €</span></small></button>
-      <button role="tab" data-room="foresta">Suite Foresta<small>da <span data-da="foresta">159 €</span></small></button>
-      <button role="tab" data-room="marine">Camera Marine<small>da <span data-da="marine">130 €</span></small></button>
+      <button role="tab" data-room="relax" class="on">Suite Relax<small>da <span data-da="relax">130 €</span></small></button>
+      <button role="tab" data-room="foresta">Suite Foresta<small>da <span data-da="foresta">130 €</span></small></button>
+      <button role="tab" data-room="marine">Camera Marine<small>da <span data-da="marine">120 €</span></small></button>
     </div>
 
     <div class="booking">
@@ -824,7 +834,7 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
             <div><label>Partenza</label><span id="sumOut">—</span></div>
           </div>
           <div class="sum-est"><span id="sumNights">Seleziona le date</span><b id="sumPrice"></b></div>
-          <p class="sum-note">Stima per 2 ospiti con colazione, già scontata del 10% rispetto ad Airbnb. Il prezzo esatto te lo confermiamo nella risposta.</p>
+          <p class="sum-note">Stima per 2 ospiti con colazione. Il prezzo esatto te lo confermiamo nella risposta.</p>
 
           <form id="reqForm" novalidate>
             <div class="row2">
@@ -987,7 +997,7 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
 </footer>
 
 <!-- MOBILE BAR -->
-<div class="mbar glass" id="mbar" role="region" aria-label="Azioni rapide"><div><b>Casa Libra</b>da <span data-da="marine">130 €</span> a notte · colazione inclusa</div><a href="#prenota" class="btn btn-clay">Verifica date</a></div>
+<div class="mbar glass" id="mbar" role="region" aria-label="Azioni rapide"><div><b>Casa Libra</b>da <span data-da="marine">120 €</span> a notte · colazione inclusa</div><a href="#prenota" class="btn btn-clay">Verifica date</a></div>
 
 <!-- LIGHTBOX -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ingrandita">
@@ -1002,18 +1012,33 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
 (function(){
 var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ===== CAMERE E PREZZI =====
-   Qui si scrivono i prezzi di AIRBNB per notte, 2 ospiti (letti il 28/12/2026): il sito toglie da solo lo SCONTO.
-   Ogni riga: primo mese, ultimo mese, notte da domenica a giovedì, notte di venerdì e sabato.
-   Dicembre non era ancora prenotabile su Airbnb: per ora vale il prezzo dei mesi vicini. */
-var SCONTO=10; /* per cento in meno rispetto ad Airbnb */
-var ROOMS={
-  relax:{name:'Suite Relax',max:3,prezzi:[[1,4,200,225],[5,9,210,236],[10,12,200,225]]},
-  foresta:{name:'Suite Foresta',max:3,prezzi:[[1,1,185,198],[2,2,177,198],[3,12,195,219]]},
-  marine:{name:'Camera Marine',max:2,prezzi:[[1,2,145,172],[3,12,160,190]]}
+   Listino 2027 del SITO: prezzo a notte, 2 ospiti. È già circa il 12% sotto quello di Airbnb e Booking: qui non si toglie altro.
+   MESI_PREZZI: per ogni mese, notte da domenica a giovedì e notte di venerdì e sabato.
+   DATE_SPECIALI: prima notte, ultima notte (comprese), prezzo della suite, prezzo della Marine. Valgono al posto del mese. */
+var VANTAGGIO=10; /* il minimo che promettiamo in meno rispetto ad Airbnb */
+var MESI_PREZZI={
+  suite:[[135,150],[135,150],[135,150],[150,165],[160,175],[165,185],[175,195],[180,200],[160,175],[140,160],[130,140],[130,140]],
+  marine:[[120,130],[120,130],[120,130],[125,135],[125,135],[130,145],[140,160],[145,165],[130,145],[120,130],[120,125],[120,125]]
 };
-function scontato(p){return Math.floor(p*(100-SCONTO)/100);}
-function prezzoNotte(R,d){var m=d.getMonth()+1,g=d.getDay(),r=R.prezzi.filter(function(x){return m>=x[0]&&m<=x[1];})[0];return scontato(r[g===5||g===6?3:2]);}
-function prezzoDa(R){return scontato(Math.min.apply(null,R.prezzi.map(function(x){return Math.min(x[2],x[3]);})));}
+var DATE_SPECIALI=[
+  ['2026-12-30','2026-12-31',255,195], /* come il Capodanno 2027 del listino */
+  ['2027-02-12','2027-02-14',185,145],
+  ['2027-03-26','2027-03-28',195,160],
+  ['2027-05-29','2027-06-01',195,160],
+  ['2027-07-16','2027-07-20',210,165],
+  ['2027-08-08','2027-08-22',260,200],
+  ['2027-10-28','2027-10-31',200,155],
+  ['2027-12-30','2027-12-31',255,195]
+];
+var ROOMS={
+  relax:{name:'Suite Relax',max:3,listino:'suite'},
+  foresta:{name:'Suite Foresta',max:3,listino:'suite'},
+  marine:{name:'Camera Marine',max:2,listino:'marine'}
+};
+function giornoIso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function prezzoNotte(R,d){var k=giornoIso(d),g=d.getDay(),sp=DATE_SPECIALI.filter(function(x){return k>=x[0]&&k<=x[1];})[0];
+  return sp?sp[R.listino==='suite'?2:3]:MESI_PREZZI[R.listino][d.getMonth()][g===5||g===6?1:0];}
+function prezzoDa(R){return Math.min.apply(null,MESI_PREZZI[R.listino].map(function(x){return Math.min(x[0],x[1]);}));}
 function stima(R,a,b){var t=0,d=new Date(a);while(d<b){t+=prezzoNotte(R,d);d.setDate(d.getDate()+1);}return t;}
 document.querySelectorAll('[data-da]').forEach(function(x){x.textContent=prezzoDa(ROOMS[x.dataset.da])+' €';});
 var IMG='assets/img/';
@@ -1191,9 +1216,9 @@ function buildRequest(){
       'PARTENZA: '+GIORNI[state.checkOut.getDay()]+' '+state.checkOut.toLocaleDateString('it-IT'),
       'NOTTI: '+n,'OSPITI: '+v('fOspiti'),
       'LATE CHECK-OUT (14:00, con supplemento): '+(late?'SÌ':'no'),
-      'STIMA MOSTRATA SUL SITO (Airbnb meno '+SCONTO+'%, 2 ospiti): circa '+stima(R,state.checkIn,state.checkOut)+' €','',
+      'STIMA MOSTRATA SUL SITO (listino del sito, 2 ospiti): circa '+stima(R,state.checkIn,state.checkOut)+' €','',
       'NOME: '+v('fNome'),'EMAIL: '+v('fEmail'),'TELEFONO: '+(v('fTel')||'—'),'NOTE: '+(v('fNote')||'—'),'',
-      'Prima di confermare guarda su Airbnb e Booking le stesse date: controlla che siano libere e che il prezzo proposto sia almeno il '+SCONTO+'% in meno. Rispondi a questa email con conferma e link di pagamento.'].join('\n')
+      'Prima di confermare guarda su Airbnb e Booking le stesse date: controlla che siano libere e che il prezzo proposto sia almeno il '+VANTAGGIO+'% in meno. Rispondi a questa email con conferma e link di pagamento.'].join('\n')
   };
 }
 window.__casaLibraBuildRequest=buildRequest; /* utile per i test */

@@ -84,3 +84,62 @@
   .cr-durata .cr-op{flex:1;padding:12px 6px;}
   .cr-data input{max-width:none;}
 }
+
+/* =========================================================
+   VETRO LIQUIDO: il prato resta fermo dietro e le schede ci scorrono sopra
+   ========================================================= */
+.crea{background:var(--olive);color:var(--linen);isolation:isolate;}
+.cr-fondo{position:absolute;inset:0;z-index:-1;}
+.cr-fondo i{position:sticky;top:0;display:block;height:100vh;height:100lvh;max-height:100%;background:linear-gradient(180deg,rgba(24,28,10,.5),rgba(24,28,10,.34) 45%,rgba(24,28,10,.52)),url(/assets/img/privati/ruscello.jpg) 50% 42%/cover;}
+.crea .eyebrow{color:var(--linen);}
+.crea .h2 em{color:var(--ochre);}
+.crea .h2 em::after{filter:brightness(1.7) saturate(.5);}
+.cr-testa p,.cr-idee-t{color:rgba(249,247,233,.94);}
+.cr-testa,.cr-idee-t{text-shadow:0 1px 18px rgba(24,28,10,.45);}
+
+/* le schede */
+.cr-passo,.cr-invito{--mx:50%;--my:0%;border:0;
+  -webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 34px rgba(255,255,255,.06),0 18px 44px rgba(16,19,6,.26);}
+.cr-passo{position:relative;border-radius:28px;color:var(--linen);
+  background:radial-gradient(240px circle at var(--mx) var(--my),rgba(255,255,255,.1),transparent 70%),linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%),rgba(28,32,12,.36);}
+.cr-invito{border-radius:28px;background:linear-gradient(140deg,rgba(250,217,188,.88),rgba(237,182,139,.76));}
+/* il bordo di luce */
+.cr-passo::before,.cr-invito::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 34%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.42));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;}
+.cr-nt,.cr-et span{color:rgba(249,247,233,.88);}
+.cr-fam{color:var(--ochre);}
+.cr-avviso{color:#FFD9BC;}
+#cr-turni{text-shadow:0 1px 14px rgba(24,28,10,.6);}
+
+/* i pulsanti: gocce di vetro, piene quando sono scelte */
+.cr-idee button,.cr-op,.cr-quanti button{border:0;color:var(--linen);
+  background:linear-gradient(140deg,rgba(255,255,255,.24),rgba(255,255,255,.09));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px rgba(16,19,6,.14);
+  transition:background .25s,color .25s,box-shadow .25s;}
+.cr-idee button{-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);}
+.cr-idee button:hover,.cr-op:hover:not(:disabled),.cr-quanti button:hover:not(:disabled){color:var(--linen);background:linear-gradient(140deg,rgba(255,255,255,.38),rgba(255,255,255,.18));}
+.cr-idee button[aria-pressed=true],.cr-op[aria-pressed=true],.cr-op[aria-pressed=true]:hover{color:var(--ink);background:linear-gradient(140deg,#FFFDF3,#EFE8D0);box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(16,19,6,.24);}
+.cr-op:disabled{opacity:.5;}
+
+/* quante persone, e quando */
+.cr-quanti input{color:var(--linen);}
+.cr-quanti input:hover,.cr-quanti input:focus{border-bottom-color:var(--ochre);}
+.cr-range::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ochre) var(--p,0%),rgba(255,255,255,.28) var(--p,0%));box-shadow:inset 0 1px 2px rgba(16,19,6,.25);}
+.cr-range::-moz-range-track{height:8px;border-radius:8px;background:rgba(255,255,255,.28);}
+.cr-range::-moz-range-progress{height:8px;border-radius:8px;background:var(--ochre);}
+.cr-range::-webkit-slider-thumb{width:32px;height:32px;margin-top:-12px;border:0;background:linear-gradient(140deg,#fff,#EFE8D0);box-shadow:0 3px 12px rgba(16,19,6,.4),inset 0 1px 0 #fff;}
+.cr-range::-moz-range-thumb{width:32px;height:32px;border:0;background:#FBF8EA;box-shadow:0 3px 12px rgba(16,19,6,.4);}
+.cr-data input{border:0;color:var(--linen);color-scheme:dark;background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,255,255,.09));box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.4);}
+.cr-data button{color:var(--ochre);}
+.crea .cr-passo button:focus-visible,.crea .cr-idee button:focus-visible,.crea .cr-passo input:focus-visible{outline-color:var(--ochre);}
+
+@media (hover:none),(pointer:coarse){
+  .cr-passo,.cr-invito{-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);}
+}
+/* chi preferisce meno trasparenze, o ha un browser che non le fa */
+@media (prefers-reduced-transparency:reduce){.cr-passo{background:#363C17;}.cr-invito{background:var(--pesca);}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cr-passo{background:rgba(44,49,20,.92);}.cr-invito{background:var(--pesca);}}
+/* sul vetro color pesca i testi piccoli restano ben leggibili */
+.cr-invito .cr-piccolo,.cr-invito .cr-id,.cr-invito .cr-ig small{color:#38361E;}

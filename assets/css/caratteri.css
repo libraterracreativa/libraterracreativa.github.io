@@ -3,3 +3,19 @@
 @font-face{font-family:'Satoshi';src:url('/assets/fonts/satoshi-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Satoshi';src:url('/assets/fonts/satoshi-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap;}
 @font-face{font-family:'Satoshi';src:url('/assets/fonts/satoshi-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+
+/* Gli stessi caratteri di Instagram (30/12/2026): Libra Titoli e Libra Testo per Libra, Newsreader e Casa Corsivo per Casa Libra */
+@font-face{font-family:'Libra Titoli';src:url('/assets/fonts/LibraTitoli.woff') format('woff');font-display:swap;size-adjust:84%;}
+@font-face{font-family:'Libra Testo';src:url('/assets/fonts/LibraTesto.woff') format('woff');font-weight:400;font-display:swap;size-adjust:96%;}
+@font-face{font-family:'Libra Testo';src:url('/assets/fonts/LibraTesto-600.woff') format('woff');font-weight:500 700;font-display:swap;size-adjust:96%;}
+@font-face{font-family:'Casa Corsivo';src:url('/assets/fonts/CasaCorsivo.woff') format('woff');font-display:swap;}
+@font-face{font-family:'Newsreader';src:url('/assets/fonts/Newsreader.woff2') format('woff2');font-weight:300 400;font-style:normal;font-display:swap;}
+html{font-synthesis:none;}
+/* il carattere dei titoli resta ai titoli: le frasi lunghe si leggono meglio con quello dei testi */
+html .lead,html .fo-lead,html .pv-hero p,html .ask p.big,html .fatti dd{font-family:'Libra Testo',system-ui,sans-serif;letter-spacing:0;}
+html .lead,html .fo-lead{font-size:clamp(1.15rem,1.7vw,1.35rem);line-height:1.5;}
+html .pv-hero p{font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.5;}
+html .fatti dd{font-size:1.05rem;}
+html .h-hero h1{font-size:9.4vw;letter-spacing:-.022em;}
+html .pv-hero h1,html .h2,html .fo .h2{letter-spacing:-.012em;line-height:1.04;}
+@media(max-width:760px){html .h-hero h1{font-size:14.6vw;line-height:.98;}}

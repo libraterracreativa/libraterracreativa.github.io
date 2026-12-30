@@ -16,8 +16,8 @@
   --ink:#282C13;
   --muted:#48462E;
   --line:rgba(40,44,19,.16);
-  --serif:'Gambarino',Georgia,serif;
-  --sans:'Satoshi',system-ui,sans-serif;
+  --serif:'Libra Titoli',Georgia,serif;
+  --sans:'Libra Testo',system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.3,1);
 }
 *{margin:0;padding:0;box-sizing:border-box;}

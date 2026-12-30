@@ -142,6 +142,12 @@ document.getElementById('crea').addEventListener('click',function(e){
   s.idea='';disegna();
 });
 
+/* il riflesso del vetro segue il mouse */
+document.getElementById('crea').addEventListener('pointermove',function(e){
+  var g=e.pointerType==='mouse'&&e.target.closest('.cr-passo');if(!g)return;var r=g.getBoundingClientRect();
+  g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px');
+},{passive:true});
+
 /* chi preferisce l'email: il riepilogo passa nel modulo in fondo alla pagina */
 $('mail').addEventListener('click',function(){
   var v=function(i,x){var el=document.getElementById(i);if(el)el.value=x;};

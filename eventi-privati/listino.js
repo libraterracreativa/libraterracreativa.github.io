@@ -47,7 +47,7 @@ window.LISTINO={
   /* punti di partenza. Si aprono anche da link, per Instagram:
      librapietrasanta.com/eventi-privati/?idea=nubilato  (famiglia, weekend, retreat) */
   idee:{
-    nubilato:{nome:'Addio al nubilato', n:8,notte:false,g:[[['ceramica','sonoro'],['pranzo']]]},
+    nubilato:{nome:'Addio al nubilato o al celibato', n:8,notte:false,g:[[['ceramica','sonoro'],['pranzo']]]},
     famiglia:{nome:'In famiglia',       n:8,notte:false,g:[[['ceramica','bambini'],['brunch']]]},
     weekend: {nome:'Weekend tra amici', n:8,notte:true, g:[[['ceramica','running'],['cena']],[['yoga','sonoro'],['brunch']]]},
     retreat: {nome:'Retreat',           n:8,notte:true, g:[[['yoga','sonoro'],['pranzo','cena']],[['meditazione'],['brunch']]]}
