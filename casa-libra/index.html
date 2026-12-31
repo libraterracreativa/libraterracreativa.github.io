@@ -221,10 +221,20 @@ section[id]{scroll-margin-top:72px;}
 .day.past{color:rgba(40,44,19,.25);}
 .day.booked{color:rgba(40,44,19,.35);text-decoration:line-through;text-decoration-color:var(--clay);background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(140,77,46,.07) 6px 7px);}
 .day.blocked{color:rgba(40,44,19,.3);}
-.day.today::after{content:'';position:absolute;bottom:6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--clay);}
+.day.today::after{content:'';position:absolute;top:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--clay);}
 .day.in-range{background:rgba(140,77,46,.13);}
 .day.start,.day.end{background:var(--ink)!important;color:var(--linen)!important;text-decoration:none;}
 .day.checkout-ok{color:var(--ink);text-decoration:none;}
+.day{align-content:center;line-height:1.15;}
+.day small{display:block;font-size:10px;line-height:1.15;font-weight:500;letter-spacing:-.01em;color:#5a5c3c;white-space:nowrap;}
+.day.start small{color:inherit;}
+@media(max-width:700px){.room-tabs small span{display:none;}}
+@media(max-width:400px){.room-tabs button{padding:12px 4px;font-size:10.5px;letter-spacing:.02em;}}
+.cal-tot{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:78px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);}
+.cal-tot p{font-size:14px;line-height:1.45;color:var(--ink);}
+.cal-tot p span{white-space:nowrap;}
+.cal-tot p small{display:block;font-size:12px;color:var(--muted);}
+.cal-tot b{font-family:var(--serif);font-size:1.7rem;font-weight:500;line-height:1.1;white-space:nowrap;}
 .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;}
 .legend span{display:inline-flex;align-items:center;gap:7px;}
 .legend i{width:14px;height:14px;display:inline-block;border:1px solid var(--line);}
@@ -867,9 +877,9 @@ html .lead{font-family:var(--casa);font-size:clamp(1.3rem,2.2vw,1.6rem);line-hei
     </div>
 
     <div class="room-tabs glass" role="tablist" aria-label="Scegli la camera">
-      <button role="tab" data-room="relax" class="on">Suite Relax<small>da <span data-da="relax">130 €</span></small></button>
-      <button role="tab" data-room="foresta">Suite Foresta<small>da <span data-da="foresta">130 €</span></small></button>
-      <button role="tab" data-room="marine">Camera Marine<small>da <span data-da="marine">120 €</span></small></button>
+      <button role="tab" data-room="relax" class="on">Suite Relax<small data-mese="relax">da 130 €</small></button>
+      <button role="tab" data-room="foresta">Suite Foresta<small data-mese="foresta">da 130 €</small></button>
+      <button role="tab" data-room="marine">Camera Marine<small data-mese="marine">da 120 €</small></button>
     </div>
 
     <div class="booking">
@@ -880,6 +890,7 @@ html .lead{font-family:var(--casa);font-size:clamp(1.3rem,2.2vw,1.6rem);line-hei
           <button id="calNext" aria-label="Mese successivo">›</button>
         </div>
         <div class="months" id="months"></div>
+        <div class="cal-tot" id="calTot" aria-live="polite"></div>
         <div class="legend">
           <span><i class="l-free"></i>Disponibile</span>
           <span><i class="l-booked"></i>Occupato</span>
@@ -896,7 +907,7 @@ html .lead{font-family:var(--casa);font-size:clamp(1.3rem,2.2vw,1.6rem);line-hei
             <div><label>Partenza</label><span id="sumOut">—</span></div>
           </div>
           <div class="sum-est"><span id="sumNights">Seleziona le date</span><b id="sumPrice"></b></div>
-          <p class="sum-note">Stima per 2 ospiti con colazione. Il prezzo esatto te lo confermiamo nella risposta.</p>
+          <p class="sum-note" id="sumNote">Stima con colazione, uguale per 2 o 3 ospiti. Il prezzo esatto te lo confermiamo nella risposta.</p>
 
           <form id="reqForm" novalidate>
             <div class="row2">
@@ -1074,7 +1085,7 @@ html .lead{font-family:var(--casa);font-size:clamp(1.3rem,2.2vw,1.6rem);line-hei
 (function(){
 var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ===== CAMERE E PREZZI =====
-   Listino 2027 del SITO: prezzo a notte, 2 ospiti. È già circa il 12% sotto quello di Airbnb e Booking: qui non si toglie altro.
+   Listino 2027 del SITO: prezzo a notte, uguale per 2 o 3 ospiti nelle suite (deciso da Simone il 31/12/2026). È già circa il 12% sotto quello di Airbnb e Booking: qui non si toglie altro.
    MESI_PREZZI: per ogni mese, notte da domenica a giovedì e notte di venerdì e sabato.
    DATE_SPECIALI: prima notte, ultima notte (comprese), prezzo della suite, prezzo della Marine. Valgono al posto del mese. */
 var VANTAGGIO=10; /* il minimo che promettiamo in meno rispetto ad Airbnb */
@@ -1101,7 +1112,11 @@ function giornoIso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2
 function prezzoNotte(R,d){var k=giornoIso(d),g=d.getDay(),sp=DATE_SPECIALI.filter(function(x){return k>=x[0]&&k<=x[1];})[0];
   return sp?sp[R.listino==='suite'?2:3]:MESI_PREZZI[R.listino][d.getMonth()][g===5||g===6?1:0];}
 function prezzoDa(R){return Math.min.apply(null,MESI_PREZZI[R.listino].map(function(x){return Math.min(x[0],x[1]);}));}
+function perOspiti(R){return R.max>2?'Per 2 o 3 ospiti':'Per 2 ospiti';}
 function stima(R,a,b){var t=0,d=new Date(a);while(d<b){t+=prezzoNotte(R,d);d.setDate(d.getDate()+1);}return t;}
+/* le notti raggruppate per prezzo: "1 notte × 135 € + 3 notti × 185 €" */
+function dettaglio(R,a,b){var g=[],d=new Date(a);while(d<b){var p=prezzoNotte(R,d),x=g.filter(function(y){return y[0]===p;})[0];if(x)x[1]++;else g.push([p,1]);d.setDate(d.getDate()+1);}
+  return g.map(function(y){return '<span>'+y[1]+(y[1]===1?' notte':' notti')+' × '+y[0]+' €</span>';}).join(' + ');}
 document.querySelectorAll('[data-da]').forEach(function(x){x.textContent=prezzoDa(ROOMS[x.dataset.da])+' €';});
 var IMG='assets/img/';
 var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
@@ -1186,6 +1201,15 @@ fetch('data/availability.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;
 }).catch(function(){document.getElementById('updated').textContent='Disponibilità da confermare';render();});
 
 var monthsEl=document.getElementById('months'),hint=document.getElementById('calHint');
+/* "agosto da 180 €": per ogni camera, la notte libera più economica del mese che si sta guardando (su computer il primo dei due) */
+function prezziLinguette(){
+  var da=new Date(today.getFullYear(),today.getMonth()+state.offset,1),a=new Date(da.getFullYear(),da.getMonth()+1,1);
+  document.querySelectorAll('[data-mese]').forEach(function(x){
+    var r=x.dataset.mese,min=0;
+    for(var d=new Date(da<today?today:da);d<a&&d<=maxDate;d=addDays(d,1))if(!booked[r][key(d)]){var p=prezzoNotte(ROOMS[r],d);if(!min||p<min)min=p;}
+    x.innerHTML='<span>'+MESI[da.getMonth()]+' </span>'+(min?'da '+min+' €':'al completo');
+  });
+}
 function render(){
   monthsEl.innerHTML='';
   var limit=state.checkIn&&!state.checkOut?limitAfter(state.checkIn):null;
@@ -1212,10 +1236,13 @@ function render(){
         else if(date>state.checkIn&&date<state.checkOut)cls.push('in-range');
       }
       if(+date===+today)cls.push('today');
-      html+='<button type="button" class="'+cls.join(' ')+'" data-k="'+k+'"'+(dis?' disabled':'')+' aria-label="'+label+'">'+d+'</button>';
+      /* prezzo della notte: solo sui giorni liberi, non sul giorno di partenza (quella notte non si paga) */
+      var costo=!dis&&!isBooked(date)&&!(state.checkOut&&+date===+state.checkOut)?prezzoNotte(ROOMS[state.room],date):0;
+      html+='<button type="button" class="'+cls.join(' ')+'" data-k="'+k+'"'+(dis?' disabled':'')+' aria-label="'+label+(costo?', '+costo+' euro a notte':'')+'">'+d+(costo?'<small>'+costo+' €</small>':'')+'</button>';
     }
     html+='</div>';box.innerHTML=html;monthsEl.appendChild(box);
   }
+  prezziLinguette();
   document.getElementById('calPrev').disabled=state.offset<=0;
   document.getElementById('calNext').disabled=state.offset>=11;
   updateSummary();
@@ -1252,12 +1279,14 @@ document.querySelectorAll('.js-check').forEach(function(b){b.addEventListener('c
 function updateSummary(){
   var R=ROOMS[state.room];
   document.getElementById('sumRoom').innerHTML='<small>La tua richiesta</small>'+R.name;
+  document.getElementById('sumNote').textContent='Stima con colazione, '+(R.max>2?'uguale per 2 o 3 ospiti':'per 2 ospiti')+'. Il prezzo esatto te lo confermiamo nella risposta.';
   document.getElementById('sumIn').textContent=state.checkIn?fmt(state.checkIn):'—';
   document.getElementById('sumOut').textContent=state.checkOut?fmt(state.checkOut):'—';
   var n=state.checkIn&&state.checkOut?nights(state.checkIn,state.checkOut):0;
   document.getElementById('sumNights').textContent=n?n+(n===1?' notte':' notti')+', colazione inclusa':'Seleziona le date';
   document.getElementById('sumPrice').textContent=n?'circa '+stima(R,state.checkIn,state.checkOut).toLocaleString('it-IT')+' €':'';
   hint.innerHTML=!state.checkIn?'Seleziona la data di <b>arrivo</b>':!state.checkOut?'Ora seleziona la data di <b>partenza</b>':'<b>'+n+(n===1?' notte':' notti')+'</b> selezionate · tocca un giorno per cambiare';
+  document.getElementById('calTot').innerHTML=n?'<p>'+dettaglio(R,state.checkIn,state.checkOut)+'<small>'+perOspiti(R)+', colazione inclusa</small></p><b>circa '+stima(R,state.checkIn,state.checkOut).toLocaleString('it-IT')+' €</b>':'<p>Sotto ogni giorno trovi il prezzo della notte.<small>Scegli arrivo e partenza: qui vedi subito il totale.</small></p>';
   document.getElementById('sendBtn').disabled=!n;
 }
 
@@ -1278,7 +1307,7 @@ function buildRequest(){
       'PARTENZA: '+GIORNI[state.checkOut.getDay()]+' '+state.checkOut.toLocaleDateString('it-IT'),
       'NOTTI: '+n,'OSPITI: '+v('fOspiti'),
       'LATE CHECK-OUT (14:00, con supplemento): '+(late?'SÌ':'no'),
-      'STIMA MOSTRATA SUL SITO (listino del sito, 2 ospiti): circa '+stima(R,state.checkIn,state.checkOut)+' €','',
+      'STIMA MOSTRATA SUL SITO (listino del sito, '+perOspiti(R).toLowerCase()+'): circa '+stima(R,state.checkIn,state.checkOut)+' €','',
       'NOME: '+v('fNome'),'EMAIL: '+v('fEmail'),'TELEFONO: '+(v('fTel')||'—'),'NOTE: '+(v('fNote')||'—'),'',
       'Prima di confermare guarda su Airbnb e Booking le stesse date: controlla che siano libere e che il prezzo proposto sia almeno il '+VANTAGGIO+'% in meno. Rispondi a questa email con conferma e link di pagamento.'].join('\n')
   };
