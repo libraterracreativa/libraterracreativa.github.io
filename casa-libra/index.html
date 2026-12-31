@@ -1200,7 +1200,13 @@ function meseChiuso(){
   return true;
 }
 
-fetch('data/availability.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
+/* le date occupate arrivano dal Gestore; se non risponde (o risponde a vuoto) si usa il file del sito, che resta come riserva */
+var GESTORE='https://gestore-casa-libra.librapietrasanta.workers.dev';
+function leggiDate(u){
+  var c=new AbortController(),t=setTimeout(function(){c.abort();},6000);
+  return fetch(u+'?v='+Date.now(),{signal:c.signal}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){if(!d||!d.rooms)throw 0;return d;}).finally(function(){clearTimeout(t);});
+}
+leggiDate(GESTORE+'/disponibilita.json').catch(function(){return leggiDate('data/availability.json');}).then(function(data){
   Object.keys(booked).forEach(function(room){
     (data.rooms&&data.rooms[room]||[]).forEach(function(rg){
       var d=parse(rg[0]),end=parse(rg[1]);
@@ -1321,6 +1327,7 @@ function buildRequest(){
       'LATE CHECK-OUT (14:00, con supplemento): '+(late?'SÌ':'no'),
       'STIMA MOSTRATA SUL SITO (listino del sito, '+perOspiti(R).toLowerCase()+'): circa '+stima(R,state.checkIn,state.checkOut)+' €','',
       'NOME: '+v('fNome'),'EMAIL: '+v('fEmail'),'TELEFONO: '+(v('fTel')||'—'),'NOTE: '+(v('fNote')||'—'),'',
+      'APRI NEL GESTORE: '+GESTORE+'/#prenotazioni/'+state.room+'/'+key(state.checkIn)+'/'+key(state.checkOut),'',
       'Prima di confermare guarda su Airbnb e Booking le stesse date: controlla che siano libere e che il prezzo proposto sia almeno il '+VANTAGGIO+'% in meno. Rispondi a questa email con conferma e link di pagamento.'].join('\n')
   };
 }
