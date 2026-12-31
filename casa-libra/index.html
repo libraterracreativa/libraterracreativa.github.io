@@ -27,6 +27,12 @@
   /* Stessa chiave Web3Forms del sito eventi: le richieste arrivano a librapietrasanta@gmail.com */
   var W3F_KEY = "918c6a5b-9a01-4fe4-a0e5-948f123f94e9";
 </script>
+<script>
+  /* Instagram attacca il suo codice dopo il cancelletto (#prenota?utm_source=ig): lo rimette al suo posto, cosi' la pagina si apre sul calendario */
+  (function(){var m=/^#([\w-]+)\?(.*)$/.exec(location.hash);if(!m)return;
+    history.replaceState(null,'',location.pathname+(location.search?location.search+'&':'?')+m[2]+'#'+m[1]);
+    addEventListener('load',function(){var e=document.getElementById(m[1]);if(e)e.scrollIntoView();});})();
+</script>
 <link rel="stylesheet" href="/assets/css/libra-fx.css">
 <script src="/assets/js/libra-fx.js"></script>
 <script src="/assets/js/tema-natale.js"></script>
