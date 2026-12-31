@@ -1,6 +1,6 @@
 {
-  "_come_si_usa": "Un solo posto per le date. Aggiungi una riga dentro 'date', per esempio: {\"formato\":\"domenica\",\"data\":\"2027-02-14\",\"posti\":10,\"stato\":\"aperto\"}. Per Soglia aggiungi anche \"fine\":\"2027-02-21\". stato: aperto, completo, annullato. Le date passate spariscono da sole. 'prezzo' è il testo che si legge, 'euro' è lo stesso prezzo in cifre: vanno cambiati insieme.",
-  "_altre_attivita": "Per un'attività diversa da Domenica in terra e Soglia usa formato \"altro\" e scrivi tutto nella riga, per esempio: {\"formato\":\"altro\",\"titolo\":\"Ceramica base\",\"data\":\"2027-02-10\",\"ora\":\"18:00–20:00\",\"testo\":\"Una frase che dice cosa si fa.\",\"prezzo\":\"40 €\",\"euro\":40,\"stato\":\"aperto\"}. La sezione Altre attività compare da sola.",
+  "_come_si_usa": "Un solo posto per le date. Aggiungi una riga dentro 'date', per esempio: {\"formato\":\"domenica\",\"data\":\"2027-02-14\",\"posti\":10,\"stato\":\"aperto\"}. Per Soglia Retreat aggiungi anche \"fine\":\"2027-02-21\". stato: aperto, completo, annullato. Le date passate spariscono da sole. 'prezzo' è il testo che si legge, 'euro' è lo stesso prezzo in cifre: vanno cambiati insieme.",
+  "_altre_attivita": "Per un'attività diversa da Domenica in terra e Soglia Retreat usa formato \"altro\" e scrivi tutto nella riga, per esempio: {\"formato\":\"altro\",\"titolo\":\"Ceramica base\",\"data\":\"2027-02-10\",\"ora\":\"18:00–20:00\",\"testo\":\"Una frase che dice cosa si fa.\",\"prezzo\":\"40 €\",\"euro\":40,\"stato\":\"aperto\"}. La sezione Altre attività compare da sola.",
   "formati": {
     "domenica": {
       "nome": "Domenica in terra",
@@ -8,8 +8,8 @@
       "euro": 100
     },
     "soglia": {
-      "nome": "Soglia",
-      "prezzo": "290 € a persona",
+      "nome": "Soglia Retreat",
+      "prezzo": "290 € a persona, con la notte",
       "euro": 290
     }
   },
