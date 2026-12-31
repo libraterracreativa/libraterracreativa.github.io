@@ -687,6 +687,7 @@ html .lead{font-family:var(--casa);font-size:clamp(1.3rem,2.2vw,1.6rem);line-hei
 <section class="volo" id="top">
   <div class="hero volo-palco">
     <picture class="volo-foto">
+      <source media="(min-width:901px)" srcset="assets/volo/inizio-hd.jpg">
       <img src="assets/volo/inizio.jpg" width="810" height="1440" alt="Casa Libra vista dall'alto, con il borgo e le montagne alle spalle" fetchpriority="high">
     </picture>
     <div class="volo-velo" aria-hidden="true"></div>
@@ -1471,17 +1472,30 @@ document.addEventListener('pointermove',function(e){
   volo.classList.add('scorre');
   var DUR=0,ora=0,meta=0,gira=false,ultimo=0;
   function avanti(){var corsa=volo.offsetHeight-innerHeight;return Math.max(0,Math.min(1,(scrollY-volo.offsetTop)/corsa));}
+  function cerca(){if(!DUR||v.seeking)return;var x=ora*(DUR-.02);if(Math.abs(x-v.currentTime)>.012)v.currentTime=x;}
+  v.addEventListener('seeked',function(){if(gira)cerca();}); /* appena un fotogramma e' pronto si chiede il successivo */
   function passo(t){
     var dt=Math.min(60,t-ultimo||16);ultimo=t;
     var p=avanti();meta=Math.min(1,p/.88);                     /* l'ultimo tratto resta fermo sulla scala, con il tasto */
     ora+=(meta-ora)*(1-Math.exp(-dt/110));if(Math.abs(meta-ora)<.0006)ora=meta;
     arrivo(ora>.9);volo.classList.toggle('mosso',ora>.03);
-    if(DUR&&!v.seeking){var x=ora*(DUR-.02);if(Math.abs(x-v.currentTime)>.012)v.currentTime=x;}
+    cerca();
     if(ora!==meta||(DUR&&Math.abs(ora*(DUR-.02)-v.currentTime)>.02))requestAnimationFrame(passo);else gira=false;
   }
   function muovi(){if(!gira){gira=true;ultimo=performance.now();requestAnimationFrame(passo);}}
   addEventListener('scroll',muovi,{passive:true});addEventListener('resize',muovi);
-  fetch('assets/volo/volo-scorri.mp4').then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){
+  /* su computer si carica la versione grande; se dopo 4 secondi la linea risulta lenta si passa a quella leggera */
+  function leggera(){return fetch('assets/volo/volo-scorri.mp4').then(function(r){if(!r.ok)throw 0;return r.blob();});}
+  function filmato(){
+    if(!window.AbortController||!window.ReadableStream)return leggera();
+    var stop=new AbortController(),avuti=0,tutti=0,pezzi=[],inizio=performance.now();
+    var guardia=setTimeout(function(){var s=performance.now()-inizio;if(!tutti||s*(tutti-avuti)/Math.max(avuti,1)>5000)stop.abort();},4000);
+    return fetch('assets/volo/volo-scorri-hd.mp4',{signal:stop.signal}).then(function(r){
+      if(!r.ok)throw 0;tutti=+r.headers.get('Content-Length')||0;var l=r.body.getReader();
+      return (function leggi(){return l.read().then(function(x){if(x.done){clearTimeout(guardia);return new Blob(pezzi,{type:'video/mp4'});}avuti+=x.value.length;pezzi.push(x.value);return leggi();});})();
+    }).catch(function(){clearTimeout(guardia);pezzi=[];return leggera();});
+  }
+  filmato().then(function(b){
     v.src=URL.createObjectURL(b);
     v.addEventListener('loadeddata',function(){DUR=v.duration;v.currentTime=.001;volo.classList.add('pronto');muovi();},{once:true});
     v.load();
