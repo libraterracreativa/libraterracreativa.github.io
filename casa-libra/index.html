@@ -1188,6 +1188,11 @@ function fmt(d){return GIORNI[d.getDay()]+' '+d.getDate()+' '+MESI_B[d.getMonth(
 function isBooked(d){return !!booked[state.room][key(d)];}
 /* primo giorno occupato dopo il check-in: oltre non si può andare */
 function limitAfter(d){var x=addDays(d,1);while(x<=maxDate){if(isBooked(x))return x;x=addDays(x,1);}return addDays(maxDate,1);}
+/* vero se da oggi a fine mese nessuna camera ha più una notte libera */
+function meseChiuso(){
+  for(var d=new Date(today),m=d.getMonth();d.getMonth()===m;d=addDays(d,1))for(var r in booked)if(!booked[r][key(d)])return false;
+  return true;
+}
 
 fetch('data/availability.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
   Object.keys(booked).forEach(function(room){
@@ -1197,6 +1202,7 @@ fetch('data/availability.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;
     });
   });
   if(data.updated){var u=new Date(data.updated);document.getElementById('updated').textContent='Aggiornato il '+u.getDate()+' '+MESI_B[u.getMonth()]+' alle '+String(u.getHours()).padStart(2,'0')+':'+String(u.getMinutes()).padStart(2,'0');}
+  if(!state.offset&&!state.checkIn&&meseChiuso())state.offset=1;  /* a fine mese si parte dal primo mese con posto */
   render();
 }).catch(function(){document.getElementById('updated').textContent='Disponibilità da confermare';render();});
 
