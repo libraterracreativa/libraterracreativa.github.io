@@ -703,7 +703,7 @@ html .lead{font-family:var(--casa);font-size:clamp(1.3rem,2.2vw,1.6rem);line-hei
   <div class="hero volo-palco">
     <picture class="volo-foto">
       <source media="(min-width:901px) and (orientation:portrait)" srcset="assets/volo/inizio-hd.jpg">
-      <source media="(min-width:901px)" srcset="assets/volo/inizio-largo.jpg" width="1920" height="1200">
+      <source media="(min-width:901px)" srcset="assets/volo/inizio-largo.jpg" width="2560" height="1440">
       <img src="assets/volo/inizio.jpg" width="810" height="1440" alt="Casa Libra vista dall'alto, con il borgo e le montagne alle spalle" fetchpriority="high">
     </picture>
     <div class="volo-velo" aria-hidden="true"></div>
@@ -1487,7 +1487,9 @@ document.addEventListener('pointermove',function(e){
   var volo=document.getElementById('top'),palco=volo.querySelector('.volo-palco'),foto=volo.querySelector('.volo-foto');
   var fermo=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
   if(fermo)return;
-  var grande=matchMedia('(min-width:901px)').matches;
+  var largo=matchMedia('(min-width:901px)'),grande=largo.matches;
+  /* finestra del computer allargata o ristretta: si ricarica, cosi' il video e' sempre quello giusto per quella larghezza */
+  if(matchMedia('(hover:hover)').matches&&largo.addEventListener)largo.addEventListener('change',function(){if(scrollY<volo.offsetHeight)location.reload();});
   var v=document.createElement('video');
   v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');
   v.preload='auto';v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;
