@@ -608,7 +608,7 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
 /* =========================================================
    APERTURA IN VOLO
    telefono: il video parte da solo e dura 8 secondi
-   computer: il video segue lo scorrimento, a destra; i testi restano a sinistra
+   computer: il video segue lo scorrimento, a tutto schermo; i testi lasciano spazio al volo e tornano alla fine
    ========================================================= */
 .volo .hero h1{margin:18px 0 20px;}
 .volo .hero h1 img,.volo .hero .volo-testi img{position:static;animation:none;object-fit:contain;width:min(100%,520px);height:auto;}
@@ -640,25 +640,21 @@ html.liquid .glass.refract{-webkit-backdrop-filter:url(#liquid) blur(6px) satura
 /* finche' c'e' l'avviso dei cookie il tasto sta sopra, non sotto */
 html.con-avviso .volo.vola .volo-fine{bottom:calc(var(--avviso,230px) + 34px);}
 
-/* computer */
+/* computer: tutto schermo */
 @media(min-width:901px){
+  .volo .volo-testi{padding:0 max(40px,calc((100vw - 1240px)/2 + 28px)) clamp(48px,9vh,92px);}
+  .volo .volo-velo{background:linear-gradient(180deg,rgba(20,18,15,.42) 0%,rgba(20,18,15,0) 24%),linear-gradient(75deg,rgba(20,18,15,.82) 0%,rgba(20,18,15,.6) 30%,rgba(20,18,15,0) 64%);}
   .volo.scorre{height:380vh;}
   .volo.scorre .volo-palco{position:sticky;top:0;height:100vh;background:var(--olive);}
-  .volo.scorre .volo-foto,.volo.scorre video{position:absolute;inset:0 0 0 auto;left:auto;width:50%;height:100%;}
-  .volo.scorre .volo-velo{left:50%;background:linear-gradient(180deg,rgba(20,18,15,.34) 0%,rgba(20,18,15,0) 20%);}
-  .volo.scorre .volo-testi{right:50%;top:0;bottom:0;padding:110px 48px 60px max(28px,calc((100vw - 1240px)/2 + 28px));display:grid;align-items:center;}
-  .volo.scorre .volo-inizio,.volo.scorre .volo-fine{grid-area:1/1;margin:0;}
-  .volo.scorre .volo-scorri{display:inline-flex;align-items:center;gap:14px;margin-top:44px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;}
+  .volo.scorre .volo-testi{display:grid;align-items:end;justify-items:start;}
+  .volo.scorre .volo-inizio,.volo.scorre .volo-fine{grid-area:1/1;margin:0;max-width:560px;}
+  .volo.scorre .volo-inizio p{max-width:400px;}
+  .volo.scorre .volo-scorri{display:inline-flex;align-items:center;gap:14px;margin-top:32px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;}
   .volo.scorre .volo-scorri::before{content:'';width:1px;height:44px;background:currentColor;transform-origin:top;animation:scrollLine 2.4s ease-in-out infinite;}
-  .volo.scorre.arrivato .volo-inizio{opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s;}
-  .volo.scorre .volo-scorri{transition:opacity .5s ease;}
-  .volo.scorre.mosso .volo-scorri{opacity:0;}
+  .volo.scorre.in-volo .volo-inizio,.volo.scorre.arrivato .volo-inizio{opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s;}
+  .volo.scorre.in-volo .volo-velo{opacity:.35;}
+  .volo.scorre.arrivato .volo-velo{opacity:.9;}
   .volo.scorre .stamp{right:40px;bottom:40px;}
-  /* senza JavaScript o con le animazioni ridotte: foto ferma, stessa composizione */
-  .volo:not(.scorre):not(.vola) .volo-palco{background:var(--olive);}
-  .volo:not(.scorre):not(.vola) .volo-foto{position:absolute;inset:0 0 0 auto;width:50%;}
-  .volo:not(.scorre):not(.vola) .volo-velo{left:50%;}
-  .volo:not(.scorre):not(.vola) .volo-testi{right:50%;padding-left:max(28px,calc((100vw - 1240px)/2 + 28px));}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "@id": "https://librapietrasanta.com/casa-libra/#casa", "name": "Casa Libra", "description": "Guest house a Valdicastello Carducci, Pietrasanta: tre camere, colazione inclusa.", "url": "https://librapietrasanta.com/casa-libra/", "image": "https://librapietrasanta.com/assets/img/anteprime/casa-libra.jpg", "logo": "https://librapietrasanta.com/casa-libra/assets/logo/icona-180.png", "telephone": "+39 349 140 8666", "email": "librapietrasanta@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Pietrasanta", "addressRegion": "LU", "postalCode": "55045", "addressCountry": "IT"}, "numberOfRooms": 3, "checkinTime": "12:00", "checkoutTime": "11:00", "petsAllowed": true, "identifier": {"@type": "PropertyValue", "name": "CIN", "value": "IT046024C2WUM38M4M"}, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Colazione inclusa", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Parcheggio gratuito", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true}], "parentOrganization": {"@type": "Organization", "name": "Libra Terra Creativa", "url": "https://librapietrasanta.com/"}}</script>
@@ -706,7 +702,8 @@ html .lead{font-family:var(--casa);font-size:clamp(1.3rem,2.2vw,1.6rem);line-hei
 <section class="volo" id="top">
   <div class="hero volo-palco">
     <picture class="volo-foto">
-      <source media="(min-width:901px)" srcset="assets/volo/inizio-hd.jpg">
+      <source media="(min-width:901px) and (orientation:portrait)" srcset="assets/volo/inizio-hd.jpg">
+      <source media="(min-width:901px)" srcset="assets/volo/inizio-largo.jpg" width="1920" height="1200">
       <img src="assets/volo/inizio.jpg" width="810" height="1440" alt="Casa Libra vista dall'alto, con il borgo e le montagne alle spalle" fetchpriority="high">
     </picture>
     <div class="volo-velo" aria-hidden="true"></div>
@@ -1485,7 +1482,7 @@ document.addEventListener('pointermove',function(e){
 </script>
 <script>
 /* ===== APERTURA IN VOLO =====
-   Il video e' uno solo in due pesi: "telefono" parte da solo, "scorri" ha molti fotogrammi chiave e segue lo scorrimento. */
+   Il video e' uno solo in due pesi: "telefono" parte da solo, "scorri" (verticale) e "largo" (tutto schermo) hanno molti fotogrammi chiave e seguono lo scorrimento. */
 (function(){
   var volo=document.getElementById('top'),palco=volo.querySelector('.volo-palco'),foto=volo.querySelector('.volo-foto');
   var fermo=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
@@ -1536,7 +1533,8 @@ document.addEventListener('pointermove',function(e){
   }
 
   volo.classList.add('scorre');
-  var DUR=0,ora=0,meta=0,gira=false,ultimo=0;
+  var ritto=matchMedia('(orientation:portrait)').matches; /* tavoletta in verticale: video verticale; computer: video largo */
+  var DUR=0,ora=0,meta=0,gira=false,ultimo=0,giro=0;
   function avanti(){var corsa=volo.offsetHeight-innerHeight;return Math.max(0,Math.min(1,(scrollY-volo.offsetTop)/corsa));}
   function cerca(){if(!DUR||v.seeking)return;var x=ora*(DUR-.02);if(Math.abs(x-v.currentTime)>.012)v.currentTime=x;}
   v.addEventListener('seeked',function(){if(gira)cerca();}); /* appena un fotogramma e' pronto si chiede il successivo */
@@ -1544,19 +1542,21 @@ document.addEventListener('pointermove',function(e){
     var dt=Math.min(60,t-ultimo||16);ultimo=t;
     var p=avanti();meta=Math.min(1,p/.88);                     /* l'ultimo tratto resta fermo sulla scala, con il tasto */
     ora+=(meta-ora)*(1-Math.exp(-dt/110));if(Math.abs(meta-ora)<.0006)ora=meta;
-    arrivo(ora>.9);volo.classList.toggle('mosso',ora>.03);
+    arrivo(ora>.9);volo.classList.toggle('in-volo',ora>.05);
+
     cerca();
-    if(ora!==meta||(DUR&&Math.abs(ora*(DUR-.02)-v.currentTime)>.02))requestAnimationFrame(passo);else gira=false;
+    if(ora!==meta||(DUR&&Math.abs(ora*(DUR-.02)-v.currentTime)>.02))giro=requestAnimationFrame(passo);else gira=false;
   }
-  function muovi(){if(!gira){gira=true;ultimo=performance.now();requestAnimationFrame(passo);}}
-  addEventListener('scroll',muovi,{passive:true});addEventListener('resize',muovi);
+  /* se il browser ha perso un giro (scheda rimasta sullo sfondo, computer in pausa) si riparte da capo: il video non resta mai indietro */
+  function muovi(){var n=performance.now();if(gira&&n-ultimo<400)return;cancelAnimationFrame(giro);gira=true;ultimo=n;giro=requestAnimationFrame(passo);}
+  addEventListener('scroll',muovi,{passive:true});addEventListener('resize',muovi);addEventListener('pageshow',muovi);addEventListener('focus',muovi);document.addEventListener('visibilitychange',muovi);
   /* su computer si carica la versione grande; se dopo 4 secondi la linea risulta lenta si passa a quella leggera */
-  function leggera(){return fetch('assets/volo/volo-scorri.mp4').then(function(r){if(!r.ok)throw 0;return r.blob();});}
+  function leggera(){return fetch('assets/volo/'+(ritto?'volo-scorri':'volo-largo')+'.mp4').then(function(r){if(!r.ok)throw 0;return r.blob();});}
   function filmato(){
     if(!window.AbortController||!window.ReadableStream)return leggera();
     var stop=new AbortController(),avuti=0,tutti=0,pezzi=[],inizio=performance.now();
     var guardia=setTimeout(function(){var s=performance.now()-inizio;if(!tutti||s*(tutti-avuti)/Math.max(avuti,1)>5000)stop.abort();},4000);
-    return fetch('assets/volo/volo-scorri-hd.mp4',{signal:stop.signal}).then(function(r){
+    return fetch('assets/volo/'+(ritto?'volo-scorri':'volo-largo')+'-hd.mp4',{signal:stop.signal}).then(function(r){
       if(!r.ok)throw 0;tutti=+r.headers.get('Content-Length')||0;var l=r.body.getReader();
       return (function leggi(){return l.read().then(function(x){if(x.done){clearTimeout(guardia);return new Blob(pezzi,{type:'video/mp4'});}avuti+=x.value.length;pezzi.push(x.value);return leggi();});})();
     }).catch(function(){clearTimeout(guardia);pezzi=[];return leggera();});
